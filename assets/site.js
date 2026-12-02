@@ -34,9 +34,33 @@
         'I am a: ' + v('role'),
         'Add me to the MSO mailing list: ' + (list && list.checked ? 'Yes' : 'No')
       ];
-      window.location.href = 'mailto:mso@medchi.org'
+      window.location.href = 'mailto:info@msoto.org'
         + '?subject=' + encodeURIComponent('MSO website message from ' + (v('name') || 'a visitor'))
         + '&body=' + encodeURIComponent(lines.join('\r\n'));
     });
   }
+})();
+
+// SMS opt-in form (contact.html#updates): sends the sign-up with consent record to info@msoto.org
+(function () {
+  var f = document.getElementById('sms-optin');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var lines = [
+      'Please add me to MSO text and email updates.',
+      '',
+      'First name: ' + v('sms-first'),
+      'Last name: ' + v('sms-last'),
+      'Email: ' + v('sms-email'),
+      'Mobile phone: ' + v('sms-phone'),
+      'SMS consent: Yes - agreed to receive recurring MSO text messages (Reply STOP to unsubscribe, HELP for help)',
+      'Consent date: ' + new Date().toISOString(),
+      'Source: https://msoto.org/contact.html#updates'
+    ];
+    window.location.href = 'mailto:info@msoto.org'
+      + '?subject=' + encodeURIComponent('MSO SMS Opt-In: ' + v('sms-first') + ' ' + v('sms-last'))
+      + '&body=' + encodeURIComponent(lines.join('\r\n'));
+  });
 })();
